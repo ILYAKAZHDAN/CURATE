@@ -57,8 +57,23 @@ Code: MIT.  Supplementary data: CC BY 4.0.
 
 ## Citations
 If you use CURATE for your work, please cite it as follows:
-1. CURATE - See CITATION.cff
-2. Additional programs and tools - See REFERENCES.cff
+1. CURATE (See [CITATION.cff](https://github.com/ILYAKAZHDAN/CURATE/blob/main/CITATION.cff)):
+    ```citation
+    cff-version: 1.2.0
+    message: "If you use CURATE, please cite it as below."
+    type: software
+    title: "CURATE: Classification of Unmapped Reads, Attribution, and Transcriptome-based genome Expansion"
+    authors:
+      - family-names: "Kazhdan"
+        given-names: "Ilya"
+        affiliation: "Tel Aviv University"
+        orcid: "https://orcid.org/0000-0002-1234-5678"
+    version: "1.0.0_R4"
+    date-released: "2026-12-29"
+    repository-code: "https://github.com/ILYAKAZHDAN/CURATE/"
+    license: MIT
+    ```
+2. Additional programs and tools (See [REFERENCES.cff](https://github.com/ILYAKAZHDAN/CURATE/blob/main/REFERENCES.cff))
 
 ## Support
 Please open a new issue or see the forums.
