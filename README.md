@@ -67,7 +67,6 @@ If you use CURATE for your work, please cite it as follows:
       - family-names: "Kazhdan"
         given-names: "Ilya"
         affiliation: "Tel Aviv University"
-        orcid: "https://orcid.org/0000-0002-1234-5678"
     version: "1.0.0_R4"
     date-released: "2026-12-29"
     repository-code: "https://github.com/ILYAKAZHDAN/CURATE/"
