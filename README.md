@@ -14,9 +14,11 @@ It removes technical artifacts, identifies the most frequent remaining sequences
 
 ## Quick start
 
-**Requirements:** Linux with Bash 5.0+, git, conda or mamba, internet access, and at least 16 GB of RAM for human or mouse. See [Installation](Documentation/1-installation.md).
-
 **1. Install**
+
+**Requirements:** 
+- System: Linux with Bash 5.0+, git, conda, 
+- RAM: At least 16 GB of RAM for human or mouse genomes. See [Installation](Documentation/1-installation.md) for more details.
 
 ```bash
 git clone https://github.com/ILYAKAZHDAN/CURATE.git
@@ -69,4 +71,4 @@ The code is released under the [MIT License](LICENSE).
 
 ## Support
 
-Found a bug or have a question? [Please open an issue](https://github.com/ILYAKAZHDAN/CURATE/issues/new).
+Need some help or found an issue? [Please open new issue](https://github.com/ILYAKAZHDAN/CURATE/issues/new).
