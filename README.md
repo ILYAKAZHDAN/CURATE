@@ -17,8 +17,8 @@ It removes technical artifacts, identifies the most frequent remaining sequences
 **1. Install**
 
 **Requirements:** 
-- System: Linux with Bash 5.0+, git, conda, 
-- RAM: At least 16 GB of RAM for human or mouse genomes. See [Installation](Documentation/1-installation.md) for more details.
+- **System**: Linux kernel with GNU Bash 5.0+, git, conda
+- **RAM**: At least 16 GB of RAM for human or mouse genomes. See [Installation](Documentation/1-installation.md) for more details.
 
 ```bash
 git clone https://github.com/ILYAKAZHDAN/CURATE.git
