@@ -25,19 +25,22 @@ make
 conda activate CURATE_env
 ```
 
-**2. Set up:** choose your organism and contamination references. See [Setup](Documentation/2-setup.md).
+**2. Set up:** Choose your organism and contamination references. See [Setup](Documentation/2-setup.md).
 
-**3. Run**
+**3. Basic usage**
+
+For more specific commands and usage guidelines, please see [Usage](Documentation/3-usage.md).
 
 ```bash
-# Analyse each sample (single-end reads only)
-curate -i fastq_dir -f genome.fasta -g genome.gff3 -o results
+## Help
+curate -h/-help
 
-# Then combine the samples
-curate -c results consensus
+## Run CURATE Sample Processing (analyses each sample on its own)
+curate -i [fastq_dir/FASTQ] -f [genome.fasta] -g [genome.gff3] -o [samples output dir]
+
+## CURATE Consensus Processing (cross-references sample outputs) 
+curate -c [samples output dir] [consensus output dir]
 ```
-
-The output folders must already exist. For all options, run `curate -h` or see [Usage](Documentation/3-usage.md).
 
 ## Documentation
 
@@ -55,11 +58,12 @@ If you use CURATE, please cite:
 
 > Kazhdan I. CURATE: Classification of Unmapped Reads, Attribution, and Transcriptome-based genome Expansion (version 1.0_R4). GitHub; 2026. https://github.com/ILYAKAZHDAN/CURATE
 
-You can also use the "Cite this repository" button on GitHub. CURATE relies on STAR, BLAST+, FastQC and other tools. Please cite them too: see [REFERENCES.md](REFERENCES.md).
+You can also use the "Cite this repository" button on GitHub. CURATE relies on STAR, BLAST+, FastQC and other tools. 
+Please cite them too: see [REFERENCES.md](REFERENCES.md).
 
 ## License
 
-The code is released under the [MIT License](LICENSE). The tools CURATE uses have their own licenses, listed in [REFERENCES.md](REFERENCES.md).
+The code is released under the [MIT License](LICENSE).
 
 ## Support
 
