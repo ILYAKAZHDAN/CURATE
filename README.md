@@ -1,78 +1,66 @@
-# CURATE 
+# CURATE
 
-**CURATE** (**C**lassification of **U**nmapped **R**eads, **A**ttribution, and **T**ranscriptome-based genome **E**xpansion), 
-is a Bash-CLI pipeline that recovers the most abundant sequence fragments from short RNA-seq unmapped reads that 
-are absent from the reference, and iteratively aligns them to remote databases, followed by re-mapping 
-to their retrieved contigs.
+CURATE (**C**lassification of **U**nmapped **R**eads, **A**ttribution, and **T**ranscriptome-based genome **E**xpansion)
+is a command-line pipeline that investigates the reads STAR leaves unmapped in short-read RNA-seq data. 
+It removes technical artifacts, identifies the most frequent remaining sequences with BLAST, and realigns the reads to the sequences it finds.
 
 ## Key features
-1. Aligns at least 95% of reads to the reference, on average
-2. Identifies and clears technical artifacts and sources from unmapped reads
-3. Runs iterative STAR-BLAST rounds to identify biological contamination
-4. Outputs a cumulative BAM file, and a FASTQ of unexplained unmapped reads
-5. Runs CURATE Consensus analysis to identify cross-sample contamination
+
+1. Removes technical artifacts from unmapped reads (adapters, low quality, low complexity, vector and PhiX sequences)
+2. Identifies the source of overrepresented sequences, first within your organism and then across all organisms
+3. Realigns unmapped reads to the retrieved sequences, and repeats until nothing new is found
+4. Produces merged BAM files, the remaining unmapped reads, and detailed reports for each sample
+5. Combines samples in consensus mode, to reveal sources they share
 
 ## Quick start
 
-### 1. Requirements
-CURATE requires:
-- A Linux kernel, running GNU Bash 5.0+
-- git (see https://git-scm.com/ for more details)
-- conda or conda-like package manager (see https://github.com/conda/conda for more details)
-- sufficient RAM and storage for running (see ...)
+**Requirements:** Linux with Bash 5.0+, git, conda or mamba, internet access, and at least 16 GB of RAM for human or mouse. See [Installation](Documentation/1-installation.md).
 
-### 2. Installation
-
-To install CURATE, along with its [dependencies](https://github.com/ILYAKAZHDAN/CURATE/blob/main/env.yml), please use:
+**1. Install**
 
 ```bash
-git clone https://github.com/ILYAKAZHDAN/CURATE
+git clone https://github.com/ILYAKAZHDAN/CURATE.git
 cd CURATE
 make
+conda activate CURATE_env
 ```
 
-### 3. Basic usage
+**2. Set up:** choose your organism and contamination references. See [Setup](Documentation/2-setup.md).
 
-To see more commands and usage tips, please refer to the documentation.
+**3. Run**
 
 ```bash
-### Sample Processing Mode ###
-curate -h/-help
+# Analyse each sample (single-end reads only)
+curate -i fastq_dir -f genome.fasta -g genome.gff3 -o results
+
+# Then combine the samples
+curate -c results consensus
 ```
-```bash
-### Sample Processing Mode - runs CURATE per sample ###
-curate \
--i [input FASTQ file(s)/dir] \
--f [input Genome_reference.fasta] \
--g [input Genome_reference.gff3] \
--o [output dir]
-```
-```bash
-### Consensus Processing Mode - runs CURATE across all sample outputs (after running Sample Processing Mode) ###
-curate -c [input dir] [output dir]
-```
+
+The output folders must already exist. For all options, run `curate -h` or see [Usage](Documentation/3-usage.md).
+
+## Documentation
+
+| Page | Contents |
+|---|---|
+| [1. Installation](Documentation/1-installation.md) | Requirements, conda, Docker, updating |
+| [2. Setup](Documentation/2-setup.md) | Organism, contamination references, NCBI API key |
+| [3. Usage](Documentation/3-usage.md) | How it works, input files, parameters, troubleshooting |
+| [4. Outputs](Documentation/4-outputs.md) | Every output file explained |
+| [5. Data analysis](Documentation/5-data-analysis.md) | Checking and interpreting the results |
+
+## Citation
+
+If you use CURATE, please cite:
+
+> Kazhdan I. CURATE: Classification of Unmapped Reads, Attribution, and Transcriptome-based genome Expansion (version 1.0_R4). GitHub; 2026. https://github.com/ILYAKAZHDAN/CURATE
+
+You can also use the "Cite this repository" button on GitHub. CURATE relies on STAR, BLAST+, FastQC and other tools. Please cite them too: see [REFERENCES.md](REFERENCES.md).
 
 ## License
-Code: MIT.  Supplementary data: CC BY 4.0.
 
-## Citations
-If you use CURATE for your work, please cite it as follows:
-1. CURATE (See [CITATION.cff](https://github.com/ILYAKAZHDAN/CURATE/blob/main/CITATION.cff)):
-    ```citation
-    cff-version: 1.2.0
-    message: "If you use CURATE, please cite it as below."
-    type: software
-    title: "CURATE: Classification of Unmapped Reads, Attribution, and Transcriptome-based genome Expansion"
-    authors:
-      - family-names: "Kazhdan"
-        given-names: "Ilya"
-        affiliation: "Tel Aviv University"
-    version: "1.0.0_R4"
-    date-released: "2026-12-29"
-    repository-code: "https://github.com/ILYAKAZHDAN/CURATE/"
-    license: MIT
-    ```
-2. Additional programs and tools (See [REFERENCES.cff](https://github.com/ILYAKAZHDAN/CURATE/blob/main/REFERENCES.cff))
+The code is released under the [MIT License](LICENSE). The tools CURATE uses have their own licenses, listed in [REFERENCES.md](REFERENCES.md).
 
 ## Support
-Please open a new issue or see the forums.
+
+Found a bug or have a question? [Open an issue](https://github.com/ILYAKAZHDAN/CURATE/issues/new).

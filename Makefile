@@ -16,6 +16,9 @@
 
 ###### PARAMETERS ######
 
+# The recipes below use Bash syntax
+SHELL := /bin/bash
+
 # CURATE's base environment name for $(PKG_manager)
 env=CURATE_env
 
@@ -23,7 +26,7 @@ env=CURATE_env
 env_file=env.yml
 
 # Executable CURATE .sh file (using a wildcard it will match the latest version of CURATE)
-ex_file=$$(ls CURATE_*.sh | sort -V | tail -1)
+ex_file=$$(ls source/CURATE_*.sh | sort -V | tail -1)
 
 # Default package manager (unless specified otherwise by the user)
 PKG_manager ?= conda
@@ -73,7 +76,7 @@ update:
 	@echo "CURATE >> Updating CURATE's dependencies..."
 	@$(PKG_manager) env update -n $(env) -f $(env_file) -y --prune
 	@echo "CURATE >> Update is complete. Making sure that all required packages are installed ..."
-	@test
+	@make test
 
 ### (3) Test ###
 # Tests and makes sure that all CURATE's dependencies are installed.
@@ -81,9 +84,9 @@ test:
 	@command -v $(PKG_manager) >/dev/null 2>&1 || (echo "ERROR >> Could not find $(PKG_manager). Please install it from: https://github.com/conda-forge/miniforge" && exit 1)
 	@$(PKG_manager) env list | grep -q "$(env)" || (echo "Error >> CURATE and its dependencies are NOT installed yet. Please install them by executing: \"make\"" && exit 1)
 	@echo "CURATE >> Testing and checking that all CURATE dependencies are installed..."
-	@missing=0
-	@for package in samtools bowtie2 fastp curl jq star; do \
-		$(PKG_manager) run -n $(env) $$package --version >/dev/null 2>&1 || { echo "* Missing package: $$package"; missing=$$((missing+1)); }; \
+	@missing=0; \
+	for package in samtools bowtie2 fastp curl jq STAR blastn fastqc unzip wget gawk; do \
+		$(PKG_manager) run -n $(env) bash -c "type $$package" >/dev/null 2>&1 || { echo "* Missing package: $$package"; missing=$$((missing+1)); }; \
 	done; \
 	$(PKG_manager) run -n $(env) bash -c 'ls $$CONDA_PREFIX/share/trimmomatic*/trimmomatic*.jar' >/dev/null 2>&1 || { echo "* Missing package: trimmomatic"; missing=$$((missing+1)); }; \
 	if [[ $$missing -gt 0 ]]; then \

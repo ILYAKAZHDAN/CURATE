@@ -1,0 +1,18 @@
+# macOS
+.DS_Store
+
+# Created by CURATE on each computer
+config.txt
+
+# Sequencing data
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.sam
+*.bam
+*.bai
+
+# Results
+results/
+consensus/

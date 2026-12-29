@@ -6,7 +6,13 @@ authors:
   - family-names: "Kazhdan"
     given-names: "Ilya"
     affiliation: "Tel Aviv University"
-version: "1.0.0_R4"
+version: "1.0_R4"
 date-released: "2026-12-29"
-repository-code: "https://github.com/ILYAKAZHDAN/CURATE/"
+repository-code: "https://github.com/ILYAKAZHDAN/CURATE"
 license: MIT
+keywords:
+  - RNA-seq
+  - unmapped reads
+  - contamination
+  - STAR
+  - BLAST
