@@ -25,19 +25,19 @@ If you use CURATE in a publication, please also cite the tools below.
 GNU Bash 5.0, GNU Awk 5.1.0, Python 3.11.13
 
 ## Genome, sequences, and databases
-| Resource          | Version                                                          | Reference                                |
-|-------------------|------------------------------------------------------------------|------------------------------------------|
-| Sequence genome   | GRCh38, release 14 [GenBank assembly accession GCA_000001405.29] | Ensembl [[16]](#ref-16), [[17]](#ref-17) |
-| Genome annotation | GENCODE v49                                                      | GENCODE [[18]](#ref-18)                  |
-| UniVec            | build 10.0                                                       | NCBI [[19]](#ref-19)                     |
-| PhiX174           |                                                                  | NCBI [[20]](#ref-20)                                    |
-| BLAST databases   | remote BLAST databases (nt, refseq_protein)                      | NCBI                                     |
+| Resource          | Version                                                          | Reference                                         |
+|-------------------|------------------------------------------------------------------|---------------------------------------------------|
+| Sequence genome   | GRCh38, release 14 [GenBank assembly accession GCA_000001405.29] | [[16]](#ref-16), [[17]](#ref-17)                  |
+| Genome annotation | GENCODE v49                                                      | [[18]](#ref-18)                                   |
+| UniVec            | build 10.0                                                       | [[19]](#ref-19)                                   |
+| PhiX174           | RefSeq accession NC_001422.1                                     | [[20]](#ref-20)                                   |
+| BLAST databases   | remote BLAST databases (nt, refseq_protein)                      | [[21]](#ref-21), [[22]](#ref-22), [[23]](#ref-23) |
 
 ## Fusion detection benchmarks
-| Tool   | Version  | Role                                      | License | Reference     |
-|--------|----------|-------------------------------------------|---------|---------------|
-| STAR   | 2.7.10b  | Primary alignment and fusion detection    | GPLv3   | [[5]](#ref-5) |
-| Arriba | <x.y.z>  | Fusion calling tests, CURATE vs STAR-only | <check> | [5]           |
+| Tool   | Version  | Role                                      | License | Reference       |
+|--------|----------|-------------------------------------------|---------|-----------------|
+| STAR   | 2.7.10b  | Primary alignment and fusion detection    | GPLv3   | [[5]](#ref-5)   |
+| Arriba | <x.y.z>  | Fusion calling tests, CURATE vs STAR-only | <check> | [[24]](#ref-24) |
 
 ## References
 1. <a id="ref-1"></a> Chen, S., fastp 1.0: An ultra-fast all-round tool for FASTQ data quality control and preprocessing. iMeta, 2025. 4(5): p. e70078.
@@ -60,9 +60,7 @@ GNU Bash 5.0, GNU Awk 5.1.0, Python 3.11.13
 18. Mudge, Jonathan M., et al., GENCODE 2025: reference gene annotation for human and mouse. Nucleic Acids Research, 2025. 53(D1): p. D966-D975.
 19. (NCBI), N.C.f.B.I., The UniVec Database (Build 10.0). 2017.
 20. Sanger, F., et al., Nucleotide sequence of bacteriophage phi X174 DNA. Nature, 1977. 265(5596): p. 687-95.
-21. Goldfarb, T., et al., NCBI RefSeq: reference sequence standards through 25 years of curation and annotation. Nucleic Acids Res, 2025. 53(D1): p. D243-D257.
-
-
-5. Uhrig S, Ellermann J, Walther T, et al. Accurate and efficient
-   detection of gene fusions from RNA sequencing data. Genome Res.
-   2021;31(3):448-460. https://doi.org/10.1101/gr.257246.119
+21. Haro KJ, Bolton EE, Fine AM, Kelly C, Kim S, Landrum M, Lathrop S, Rangwala SH, Ward M, Chan J, Klimke W, Clough E, Soboleva A, Malheiro A, Murphy TD, Phan L, Pujar S, Trawick BW, Schneider VA, Pruitt KD. Database resources of the National Center for Biotechnology Information in 2027. Nucleic Acids Res [Internet]. 2026 [cited 2026 Dec 29];gkag1211. Available from: Oxford Academic advance article doi:10.1093/nar/gkag1211.
+22. Benson DA, Clark K, Karsch-Mizrachi I, Lipman DJ, Ostell J, Sayers EW. GenBank. Nucleic Acids Res. 2015;43:D30–D35. doi: 10.1093/nar/gku1216.
+23. Goldfarb, T., et al., NCBI RefSeq: reference sequence standards through 25 years of curation and annotation. Nucleic Acids Res, 2025. 53(D1): p. D243-D257.
+24. Uhrig S, Ellermann J, Walther T, et al. Accurate and efficient detection of gene fusions from RNA sequencing data. Genome Res. 2021;31(3):448-460. https://doi.org/10.1101/gr.257246.119
