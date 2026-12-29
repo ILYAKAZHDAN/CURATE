@@ -34,7 +34,6 @@ CURATE_version="v1.0_R4"									#
 # Questions? We've got answers!
 # - Post a new Issue here on GitHub:
 #   https://github.com/ILYAKAZHDAN/CURATE/issues/new
-# - E-mail: ilyakazhdan@mail.tau.ac.il
 
 # ------------------------------------------------------------------------------------------------------------------
 
@@ -540,7 +539,7 @@ default_O="T:F:T:F:T:T"
 default_T="T:T:F:T:T:T"
 
 # Preprocessing #
-default_p="FastP=None,Trimmomatic=5:20,MinLength=20,Bowtie2-UniVec=/lcrb/Ilya/CURATE_MScPipeline/Contamination_references/UniVec/UniVec,Bowtie2-PhiX174=/lcrb/Ilya/CURATE_MScPipeline/Contamination_references/PhiX174/PhiX174,3p_Repeats=10,LowComplexity-PolyG=GGGGG$,LowComplexity-SlidingG=(G{1,}.{0,1}G{4,}|G{2,}.{0,1}G{3,}|G{3,}.{0,1}G{2,}|G{4,}.{0,1}G{1,})$,LowComplexity-SlidingC=(C{1,}.{0,1}C{4,}|C{2,}.{0,1}C{3,}|C{3,}.{0,1}C{2,}|C{4,}.{0,1}C{1,})$,N_Content=5"
+default_p="FastP=None,Trimmomatic=5:20,MinLength=20,Bowtie2-UniVec=[YOUR PATH],Bowtie2-PhiX174=[YOUR PATH],3p_Repeats=10,LowComplexity-PolyG=GGGGG$,LowComplexity-SlidingG=(G{1,}.{0,1}G{4,}|G{2,}.{0,1}G{3,}|G{3,}.{0,1}G{2,}|G{4,}.{0,1}G{1,})$,LowComplexity-SlidingC=(C{1,}.{0,1}C{4,}|C{2,}.{0,1}C{3,}|C{3,}.{0,1}C{2,}|C{4,}.{0,1}C{1,})$,N_Content=5"
 default_P="T:F:T"
 
 cr_setup_dir="[None]"
@@ -570,7 +569,7 @@ default_q="15:10:10"
 default_A="100:100,100-100:100-95,100-100:100-95"
 default_d=75
 
-# NCBI_API_KEY="[YOUR NCBI API KEY]"
+# NCBI_API_KEY="[YOUR KEY]"
 # ^^ The E-utils API key increases the requests limit to 10 requests/sec (from 3 requests/sec without an API key.) 
 #    To increase your limit, uncomment "NCBI_API_KEY="[YOUR NCBI API KEY]", and replace '[YOUR NCBI API KEY]' 
 #    with your API key. You can create your own API key in NCBI's account settings, under "API Key Management":

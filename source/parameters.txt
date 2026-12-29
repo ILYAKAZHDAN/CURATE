@@ -19,7 +19,7 @@
 ### == Optional Parameters == ###
 
 # STAR Indexing and Alignment #
-default_x="/lcrb/Ilya/CURATE_Runs/Genome_inputs/GRCh38_sm_toplevel_assembly_sparseD_3"
+default_x="[None]"
 default_X="[None]"
 default_H="2:4:16"
 default_s="0.1:0.1,999:999,0.81:0.81,20:20,0.66:0.66"
@@ -33,7 +33,7 @@ default_O="T:F:T:F:T:T"
 default_T="T:T:F:T:T:T"
 
 # Preprocessing #
-default_p="FastP=None,Trimmomatic=5:20,MinLength=20,Bowtie2-UniVec=/lcrb/Ilya/CURATE_MScPipeline/Contamination_references/UniVec/UniVec,Bowtie2-PhiX174=/lcrb/Ilya/CURATE_MScPipeline/Contamination_references/PhiX174/PhiX174,3p_Repeats=10,LowComplexity-PolyG=GGGGG$,LowComplexity-SlidingG=(G{1,}.{0,1}G{4,}|G{2,}.{0,1}G{3,}|G{3,}.{0,1}G{2,}|G{4,}.{0,1}G{1,})$,LowComplexity-SlidingC=(C{1,}.{0,1}C{4,}|C{2,}.{0,1}C{3,}|C{3,}.{0,1}C{2,}|C{4,}.{0,1}C{1,})$,N_Content=5"
+default_p="FastP=None,Trimmomatic=5:20,MinLength=20,Bowtie2-UniVec=[YOUR PATH],Bowtie2-PhiX174=[YOUR PATH],3p_Repeats=10,LowComplexity-PolyG=GGGGG$,LowComplexity-SlidingG=(G{1,}.{0,1}G{4,}|G{2,}.{0,1}G{3,}|G{3,}.{0,1}G{2,}|G{4,}.{0,1}G{1,})$,LowComplexity-SlidingC=(C{1,}.{0,1}C{4,}|C{2,}.{0,1}C{3,}|C{3,}.{0,1}C{2,}|C{4,}.{0,1}C{1,})$,N_Content=5"
 default_P="T:F:T"
 
 cr_setup_dir="[Not set]"
@@ -63,7 +63,7 @@ default_d=75
 ## This dictionary helps CURATE to designate hits based on their appropriate categories by using AND or OR logic. 
 hit_categories="Predicted_mRNA=(predicted & (mrna | transcript)) | xm_ | xr_,Protein_coding_mRNA=mrna | protein[- ]coding | cds | subunit | coding[-_ ]region | partial_sequence,Ribosomal_rRNA=rrna | ribosomal,ncRNA=lncrna | ncrna | trna | snrna | non[- ]coding | pseudogene | antisense | non-coding_rna,Genome_DNA=chromosome | genome | scaffold | contig,cDNA_clone=cdna & (clone | library) | est | crna,BAC_clone=(bac & clone) | (bacterial & artificial & chromosome),Complete_chromosome=complete & (sequence | genome),Clone=clone | isolate | strain,Mitochondrial_DNA=mitochondri | cox1 | nd4 | cytb,Artifact=vector | adaptor | primer | linker | artifact,Genome_locus=(genome & locus) | intergenic | (gene & region) | gene | gene_for | satellite | ctg"
 
-# NCBI_API_KEY=[YOUR KEY]
+# NCBI_API_KEY="[YOUR KEY]"
 # ^^ The E-utils API key increases the requests limit to 10 requests/sec (from 3 requests/sec without an API key.)
 #    To increase your limit, uncomment "NCBI_API_KEY="[YOUR NCBI API KEY]", and replace '[YOUR NCBI API KEY]'
 #    with your API key. You can create your own API key in NCBI's account settings, under "API Key Management":
