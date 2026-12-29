@@ -69,4 +69,4 @@ The code is released under the [MIT License](LICENSE).
 
 ## Support
 
-Found a bug or have a question? [Open an issue](https://github.com/ILYAKAZHDAN/CURATE/issues/new).
+Found a bug or have a question? [Please open an issue](https://github.com/ILYAKAZHDAN/CURATE/issues/new).
