@@ -26,9 +26,11 @@ conda activate CURATE_env
 ```
 
 **2. Set up:** 
+
 Choose your organism and contamination references. See [Setup](Documentation/2-setup.md).
 
 **3. Basic usage**
+
 For more specific commands and usage guidelines, please see [Usage](Documentation/3-usage.md).
 
 ```bash
