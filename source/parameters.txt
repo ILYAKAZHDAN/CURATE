@@ -1,0 +1,96 @@
+################# CURATE Default Parameters #################
+#     Classification of Unmapped Reads, Attribution and     #
+#           Transcriptome-based genome Expansion            #
+#############################################################
+
+### Version: v1.0_R4 ###
+### License: MIT
+
+# GitHub Repository:
+# https://github.com/ILYAKAZHDAN/CURATE
+
+# Here, you can customize the default (optional) parameters to optimize CURATE's runs.
+# * We recommend customizing 'Optional Parameters' and 'Advanced Parameters' only.
+# * However, 'Developer Settings' should NOT be modified at all - unless you are a developer.
+#   (Modify these settings under your own risk.)
+
+# -----------------------------------------------------------
+
+### == Optional Parameters == ###
+
+# STAR Indexing and Alignment #
+default_x="/lcrb/Ilya/CURATE_Runs/Genome_inputs/GRCh38_sm_toplevel_assembly_sparseD_3"
+default_X="[None]"
+default_H="2:4:16"
+default_s="0.1:0.1,999:999,0.81:0.81,20:20,0.66:0.66"
+
+# Outputs Processing #
+default_O="T:F:T:F:T:T"
+
+## == Advanced Parameters (Optional) == ##
+
+# Outputs Processing #
+default_T="T:T:F:T:T:T"
+
+# Preprocessing #
+default_p="FastP=None,Trimmomatic=5:20,MinLength=20,Bowtie2-UniVec=/lcrb/Ilya/CURATE_MScPipeline/Contamination_references/UniVec/UniVec,Bowtie2-PhiX174=/lcrb/Ilya/CURATE_MScPipeline/Contamination_references/PhiX174/PhiX174,3p_Repeats=10,LowComplexity-PolyG=GGGGG$,LowComplexity-SlidingG=(G{1,}.{0,1}G{4,}|G{2,}.{0,1}G{3,}|G{3,}.{0,1}G{2,}|G{4,}.{0,1}G{1,})$,LowComplexity-SlidingC=(C{1,}.{0,1}C{4,}|C{2,}.{0,1}C{3,}|C{3,}.{0,1}C{2,}|C{4,}.{0,1}C{1,})$,N_Content=5"
+default_P="T:F:T"
+
+cr_setup_dir="[Not set]"
+# ^^ This is the set-up directory where the Contamination Sequences are stored.
+#    If set to '[None]', you will be prompted to complete the setup by CURATE.
+#    Replace with '[Not set]' to skip this setup.
+
+rules_of_suspected_sources="CPA=A,R,tail,9,7,2;CPA_rc=T,F,tail,9,7,2"
+# ^^ This is the set of rules that allows CURATE to detect suspected biological sources after preprocessing (in Primary STAR Align).
+#    Replace with '[None]' to disable this analysis. This analysis will work only if Preprocessing is enabled.
+
+# Overrepresented Sequences Classification and Reads Attribution #
+default_F=2
+# ^^ Specifies the last reachable State number
+
+default_b="blastn -query [temp_query] -db nt -remote -entrez_query \"Homo sapiens[organism]\" -outfmt [output_format] -max_hsps 1 -max_target_seqs 5 -dust yes | sort -k1.10n -k3,3nr -k4,4nr -k12,12nr >> [temp_output]:blastn -query [temp_query] -db nt -remote -outfmt [output_format] -max_hsps 1 -max_target_seqs 5 -dust yes | sort -k1.10n -k3,3nr -k4,4nr -k12,12nr >> [temp_output]:blastx -query [temp_query] -db refseq_protein -remote -outfmt [output_format] -max_hsps 1 -max_target_seqs 5 -seg yes | sort -k1.10n -k3,3nr -k4,4nr -k12,12nr >> [temp_output]"
+# ^^ Specifies the BLAST commands in a State-dependent manner - each command is assigned as an instruction to a subsequent State.
+#    By default, States 0, 1 and 2 run BLASTn (Organism-specific reference), BLASTn (All references) and BLAST (All references), respectively.
+#    Per-state details:
+#    * State 0 (BLASTn) aligns the query against nucleotide collection (nt) database,
+
+default_q="15:10:10"
+default_A="100:100,100-100:100-95,100-100:100-95"
+default_d=75
+
+## Hit Categories Classification for Consensus Processing
+## This dictionary helps CURATE to designate hits based on their appropriate categories by using AND or OR logic. 
+hit_categories="Predicted_mRNA=(predicted & (mrna | transcript)) | xm_ | xr_,Protein_coding_mRNA=mrna | protein[- ]coding | cds | subunit | coding[-_ ]region | partial_sequence,Ribosomal_rRNA=rrna | ribosomal,ncRNA=lncrna | ncrna | trna | snrna | non[- ]coding | pseudogene | antisense | non-coding_rna,Genome_DNA=chromosome | genome | scaffold | contig,cDNA_clone=cdna & (clone | library) | est | crna,BAC_clone=(bac & clone) | (bacterial & artificial & chromosome),Complete_chromosome=complete & (sequence | genome),Clone=clone | isolate | strain,Mitochondrial_DNA=mitochondri | cox1 | nd4 | cytb,Artifact=vector | adaptor | primer | linker | artifact,Genome_locus=(genome & locus) | intergenic | (gene & region) | gene | gene_for | satellite | ctg"
+
+# NCBI_API_KEY=[YOUR KEY]
+# ^^ The E-utils API key increases the requests limit to 10 requests/sec (from 3 requests/sec without an API key.)
+#    To increase your limit, uncomment "NCBI_API_KEY="[YOUR NCBI API KEY]", and replace '[YOUR NCBI API KEY]'
+#    with your API key. You can create your own API key in NCBI's account settings, under "API Key Management":
+#    https://account.ncbi.nlm.nih.gov/settings/
+#
+#    * NOTE: Using an API key is optional, since CURATE automatically adjusts the minimum requests rate.
+#      However, it is a recommended practice for most users who are likely to have large hit sequences
+#      and would like to ensure a stable user-server traffic.
+
+### == Developer Settings == ###
+
+# Inputs debugging #
+debug_inputs=true
+# ^^ Keep it 'true' to print debugging logs of the inputs that the user provides
+
+## The following parameters below must not be changed (unless you are a developer!)
+
+# Base Utilities for the Preprocessing Function #
+default_preprocessing_base_utilities=("FastP" "Trimmomatic" "SeqTrim" "MinLength" "Bowtie2" "3p_Repeats" "LowComplexity" "N_Content")
+# ^^ Keep it unchanged, unless you add an explicit preprocessing utility.
+
+# BLAST Table Hits Format and Columns #
+output_format='6 qaccver saccver pident qcovs length mismatch gapopen qstart qend sstart send slen evalue bitscore ssciname stitle'
+# ^^ This is the BLAST hits format, it must NOT be changed!!
+
+# This setting sets the maximum allocated percentage of RAM that is allocated to STAR
+# By default, it's set to 95% to allow STAR to use the majority of RAM, but not reach the limit.
+STAR_Index_RAM_limit_percent=95
+
+# ------------ The configuration file ends here! ------------

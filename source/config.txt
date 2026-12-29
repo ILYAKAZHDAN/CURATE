@@ -1,0 +1,1 @@
+parameters_txt_dir="/lcrb/Ilya/CURATE_MScPipeline"
