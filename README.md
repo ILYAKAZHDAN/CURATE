@@ -1,16 +1,18 @@
 # CURATE
 
 CURATE (**C**lassification of **U**nmapped **R**eads, **A**ttribution, and **T**ranscriptome-based genome **E**xpansion)
-is a command-line pipeline that investigates the reads STAR leaves unmapped in short-read RNA-seq data. 
-It removes technical artifacts, identifies the most frequent remaining sequences with BLAST, and realigns the reads to the sequences it finds.
+is a Bash-CLI pipeline that identifies contaminated reads in short RNA-seq data and classifies their represented source.
+By removing technical artifacts, and iteratively recovering the most abundant sequence fragments from unmapped reads that 
+are absent from the reference, CURATE aligns the sequence fragments to remote databases, and realigns the remaining reads 
+to the best matching hits it finds.
 
 ## Key features
 
-1. Removes technical artifacts from unmapped reads (adapters, low quality, low complexity, vector and PhiX sequences)
-2. Identifies the source of overrepresented sequences, first within your organism and then across all organisms
-3. Realigns unmapped reads to the retrieved sequences, and repeats until nothing new is found
-4. Produces merged BAM files, the remaining unmapped reads, and detailed reports for each sample
-5. Combines samples in consensus mode, to reveal sources they share
+1. Aligns the majority of reads to the main reference
+2. Identifies and removes technical artifacts from unmapped reads (adapters, low-complexity sequences, and low-quality bases)
+3. Performs iterative STAR-BLAST runs to identify in-species and extra-species contamination 
+4. Outputs a cumulative BAM file, and a FASTQ of unexplained unmapped reads
+5. Runs CURATE Consensus analysis to identify cross-sample contamination
 
 ## Quick start
 
